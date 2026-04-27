@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": ".human",
+  "version": "1.0.0",
+  "description": "Enforces the .human constitutional standard across the web. Removes compulsion mechanics, discloses content sources, and restores your natural stopping points.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "js": ["injected.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["human.css", "human-rail.css", "human-numbers.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [{
+    "resources": ["injected.js"],
+    "matches": ["https://www.instagram.com/*", "https://instagram.com/*"]
+  }],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

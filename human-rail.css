@@ -1,0 +1,172 @@
+/* .human stories rail — native Instagram parity */
+
+#human-stories-rail {
+  position: relative;
+  width: 100%;
+  margin: 0 0 16px 0;
+  padding: 16px 16px 12px;
+  height: 128px;
+  box-sizing: border-box;
+  z-index: 2;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  contain: layout style;
+}
+
+body.human-active main {
+  padding-top: 0 !important;
+  position: relative;
+}
+
+body:not(.human-on-following) #human-stories-rail {
+  display: none !important;
+}
+
+.human-rail-scroll {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 0;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 112px;
+}
+
+.human-rail-scroll::-webkit-scrollbar { display: none; }
+
+.human-rail-item {
+  flex: 0 0 auto;
+  width: 102px;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.human-rail-ring {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(to bottom, #de0046 0%, #f7a34b 100%);
+  background: conic-gradient(from 0deg at 50% 50%,
+    #f9ce34 0deg,
+    #ee2a7b 90deg,
+    #6228d7 180deg,
+    #ee2a7b 270deg,
+    #f9ce34 360deg);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.human-rail-ring.seen {
+  background: #363636;
+  padding: 2.5px;
+}
+
+.human-rail-item:active .human-rail-ring {
+  transform: scale(0.94);
+}
+
+.human-rail-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 2px;
+  background: #000000;
+  box-sizing: border-box;
+}
+
+.human-rail-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #262626;
+  display: block;
+}
+
+.human-rail-username {
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 400;
+  color: #fafafa;
+  max-width: 94px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0 4px;
+}
+
+/* Scroll arrows — Instagram-style circular buttons on hover */
+.human-rail-arrow {
+  position: absolute;
+  top: calc(50% - 18px);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #262626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.1s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  padding: 0;
+}
+
+#human-stories-rail:hover .human-rail-arrow:not(:disabled) {
+  opacity: 1;
+}
+
+.human-rail-arrow:hover { transform: scale(1.08); }
+.human-rail-arrow:active { transform: scale(0.95); }
+
+.human-rail-arrow.left { left: 8px; }
+.human-rail-arrow.right { right: 8px; }
+
+.human-rail-arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.human-rail-arrow:disabled {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.human-rail-live {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ed4956;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  border: 2px solid #000;
+}
+

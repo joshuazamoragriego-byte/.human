@@ -1,0 +1,100 @@
+/* .human — hide social-comparison metrics */
+
+/* Like counts on feed posts (keep the button itself) */
+body.human-active section span:has(> span > a[href*="/liked_by/"]),
+body.human-active article span:has(a[href$="/liked_by/"]),
+body.human-active a[href$="/liked_by/"] {
+  display: none !important;
+}
+
+/* "Liked by X and N others" container */
+body.human-active article section:has(a[href*="/liked_by/"]) {
+  display: none !important;
+}
+
+/* View counts on videos/reels */
+body.human-active [aria-label*="views"],
+body.human-active span[aria-label*="views"] {
+  display: none !important;
+}
+
+/* Verified badges */
+body.human-active svg[aria-label="Verified"],
+body.human-active svg[aria-label*="Verified"],
+body.human-active [title="Verified"] {
+  display: none !important;
+}
+
+/* Remove the entire profile stats row on other users' profiles */
+body.human-active:not(.human-own-profile) header section ul:has(a[href$="/followers/"]),
+body.human-active:not(.human-own-profile) header section ul:has(a[href$="/following/"]),
+body.human-active:not(.human-own-profile) header ul:has(a[href$="/followers/"]),
+body.human-active:not(.human-own-profile) header ul:has(a[href$="/following/"]),
+body.human-active:not(.human-own-profile) section ul:has(a[href$="/followers/"]),
+body.human-active:not(.human-own-profile) section ul:has(a[href$="/following/"]),
+body.human-active:not(.human-own-profile) .human-hidden-stats-row,
+body.human-active:not(.human-own-profile) .human-hidden-stat {
+  display: none !important;
+}
+
+/* Kill any stale "—" replacement from prior turns */
+body.human-active a[href$="/followers/"]::after,
+body.human-active a[href$="/following/"]::after,
+body.human-active a[href$="/followers/"] span::after,
+body.human-active a[href$="/following/"] span::after {
+  content: none !important;
+}
+
+/* Comment count — keep "View comments" link text, hide the number */
+body.human-active article a[href*="/c/"] {
+  font-size: 0 !important;
+}
+body.human-active article a[href*="/c/"]::after {
+  content: "View comments" !important;
+  font-size: 14px !important;
+  color: rgb(168, 168, 168) !important;
+}
+
+/* JS-applied marker classes */
+body.human-active .human-hidden-count {
+  display: none !important;
+}
+
+body.human-active .human-hidden-count-block {
+  display: none !important;
+}
+
+/* Override: show counts on user's own profile */
+body.human-active.human-own-profile .human-hidden-count,
+body.human-active.human-own-profile .human-hidden-count-block {
+  display: initial !important;
+}
+
+/* Normalize the feed post action button row spacing */
+body.human-active .human-action-row {
+  gap: 4px !important;
+}
+
+body.human-active .human-action-row > * {
+  margin: 0 !important;
+  padding: 2px !important;
+}
+
+/* JS-applied stats row hiding */
+body.human-active .human-hidden-stats-row {
+  display: none !important;
+}
+
+body.human-active.human-own-profile .human-hidden-stats-row {
+  display: flex !important;
+}
+
+/* Defensive: collapse header flex gap on non-own profiles (JS does the surgical tightening) */
+body.human-active:not(.human-own-profile) header section {
+  gap: 8px !important;
+}
+
+body.human-active:not(.human-own-profile) header > section > div,
+body.human-active:not(.human-own-profile) header > div > div {
+  gap: 4px !important;
+}
